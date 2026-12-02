@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Services</title>
+
+    <style>
+
+body {
+    margin: 0;
+    background-color: rgb(255, 250, 225);
+    position: relative;
+}
+
+/* -------------------- Hamburger -------------------- */
+.Hamburger {
+    width: 2.5rem;
+    height: 1.6rem;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    cursor: pointer;
+    transition: transform 0.3s ease;
+
+    position: absolute;
+    right: 2vw;
+}
+.Hamburger:hover {
+    transform: scale(1.1);
+}
+.Hamburger div {
+    height: 0.25rem;
+    width: 100%;
+    background-color: orange;
+    border-radius: 2rem;
+}
+
+/* -------------------- Slide-out menu -------------------- */
+.Menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+
+    width: 15vw;
+    min-width: 220px;
+    height: 100vh;
+
+    background-color: rgb(18, 66, 56);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+
+    padding: 2rem;
+
+    transform: translateX(100%);
+    transition: transform 0.4s ease;
+
+    z-index: 2000;
+}
+.Menu.open {
+    transform: translateX(0);
+}
+
+.Menu_Overlay {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(22, 26, 21, 0.6);
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition: opacity 0.3s ease;
+
+    z-index: 1500;
+}
+.Menu_Overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.Menu a {
+    padding: 0.8rem 1.5rem;
+
+    text-decoration: none;
+    color: orange;
+
+    font-family: monospace;
+    font-size: 0.95rem;
+
+    transition: all 0.25s ease;
+}
+.Menu a:nth-child(1):hover { background-color: rgb(243, 0, 0); color: white; }
+.Menu a:nth-child(2):hover { background-color: rgb(255, 85, 0); color: black; }
+.Menu a:nth-child(3):hover { background-color: orange; color: rgb(38, 27, 7); }
+.Menu a:nth-child(4):hover { background-color: #00c853; color: white; }
+.Menu a:nth-child(5):hover { background-color: #2979ff; color: white; }
+.Menu a:nth-child(6):hover { background-color: #aa00ff; color: white; }
+.Menu a:nth-child(7):hover { background-color: #9b0979; color: white; }
+.Menu a:nth-child(8):hover { background-color: #00bcd4; color: rgb(18, 66, 56); }
+
+.Menu a:not(:last-child) {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 0.9rem;
+}
+.Menu a + a {
+    padding-top: 0.9rem;
+}
+
+@keyframes microShake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-2px); }
+    50% { transform: translateX(2px); }
+    75% { transform: translateX(-1px); }
+    100% { transform: translateX(0); }
+}
+.Menu a:hover {
+    animation: microShake 0.35s ease;
+}
+
+/* -------------------- Header bar -------------------- */
+.Header_Box {
+    width: 100%;
+    height: 11vh;
+    background-color: rgb(18, 66, 56);
+
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    display: flex;
+    align-items: center;
+
+    box-sizing: border-box;
+    z-index: 1000;
+}
+.Header_Box a {
+    display: inline-block;
+    padding: 0.6rem 1.4rem;
+    color: orange;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-family: monospace;
+
+    position: relative;
+    overflow: hidden;
+
+    transition: all 0.25s ease;
+}
+
+.Header_Title {
+    font-family: monospace;
+    color: orange;
+    font-size: 1.4rem;
+    font-weight: bold;
+
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0 auto;
+    white-space: nowrap;
+}
+
+.Temp_Logo {
+    height: 62%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.Temp_Logo img {
+    height: 100%;
+    width: auto;
+    object-fit: contain;
+}
+.Temp_Logo img:hover {
+    transform: scale(1.07);
+    transition: transform 0.2s ease-out;
+    box-shadow: 0 4px 4px rgba(0,0,0,0.3);
+    cursor: pointer;
+}
+
+/* -------------------- Fishnet separators -------------------- */
+.Fishnet_Separator_Top {
+    height: 25.9vh;
+
+    background-image:
+        linear-gradient(rgb(18, 66, 56) 2px, transparent 2px),
+        linear-gradient(90deg, rgb(18, 66, 56) 2px, transparent 2px);
+
+    background-size: 40px 40px;
+    background-position: 0 0;
+
+    opacity: 1;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+}
+.Fishnet_Separator_Bottom {
+    height: 35vh;
+
+    background-image:
+        linear-gradient(rgb(18, 66, 56) 2px, transparent 2px),
+        linear-gradient(90deg, rgb(18, 66, 56) 2px, transparent 2px);
+
+    background-size: 40px 40px;
+    background-position: 0 0;
+
+    opacity: 0.8;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+}
+
+.Fishnet_Button_Top {
+    padding: 1rem 3rem;
+
+    background-color: rgb(151, 27, 118);
+    color: rgb(255, 255, 255);
+
+    margin: 4.5rem 0 0 0;
+
+    font-family: monospace;
+    text-decoration: none;
+    font-size: 1rem;
+
+    border-radius: 5rem;
+
+    box-shadow: 0 6px 0px rgb(13, 57, 44);
+
+    transition: all 0.25s ease;
+
+    border: rgb(13, 57, 44) 2px solid;
+}
+
+.Fishnet_Button {
+    padding: 16px 34px;
+
+    background-color: orange;
+    color: rgb(38, 27, 7);
+
+    font-family: monospace;
+    text-decoration: none;
+    font-size: 18px;
+
+    border-radius: 40px;
+
+    box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+
+    transition: all 0.25s ease;
+
+    border: rgb(13, 57, 44) 2px solid;
+}
+.Fishnet_Button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.35);
+    backdrop-filter: blur(4px);
+    cursor: pointer;
+}
+
+/* -------------------- Grid section -------------------- */
+.Grid_Section {
+    margin-top: 4vh;
+    margin-bottom: 4vh;
+    padding: 2vh 2vw;
+
+    /* reveal animation */
+    opacity: 0;
+    transform: translateY(200px);
+    transition: opacity 0.8s ease, transform 1s ease;
+}
+.Grid_Section.Visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 3 independent columns — expanding a box never shifts the other columns */
+.Grid_Container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+    gap: 2rem;
+}
+
+.Grid_Column {
+    display: flex;
+    flex-direction: column;
+    gap: 1.8rem;
+    min-width: 0;
+}
+
+/* Keeps the column layout stable while a box is floating above the page */
+.Box_Placeholder {
+    width: 100%;
+    border-radius: 1.3rem;
+    pointer-events: none;
+}
+
+/* -------------------- Collapsible service boxes -------------------- */
+.Grid_Box {
+    --box-bg:     rgb(255, 250, 225);   /* cream (page background) */
+    --box-text:   rgb(18, 66, 56);      /* green text */
+    --box-border: rgb(13, 57, 44);
+
+    position: relative;
+
+    background-color: var(--box-bg);
+    color: var(--box-text);
+
+    box-sizing: border-box;
+
+    border: 2px solid var(--box-border);
+    border-radius: 1.3rem;
+    padding: 1.6rem 1.6rem;
+    padding-top: 2.4rem;
+    padding-bottom: 3.2rem;      /* extra room so the pill never sits on the text */
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+
+    overflow: hidden;
+
+    cursor: pointer;
+
+    min-height: 22vh;            /* tad smaller than before */
+
+    transition: background-color 0.12s ease,
+                color 0.12s ease,
+                transform 0.12s ease;
+}
+
+/* HOVER: green fill, cream text */
+.Grid_Box:hover {
+    background-color: rgb(18, 66, 56);
+    color: rgb(255, 250, 225);
+    transform: scale(1.009);
+    transform-origin: bottom center;
+}
+
+/* OPEN state */
+.Grid_Box.open {
+    min-height: 0;
+    transform: none;
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* Open box keeps its cream look, even on hover */
+.Grid_Box.open,
+.Grid_Box.open:hover {
+    background-color: var(--box-bg);
+    color: var(--box-text);
+}
+
+/* FLIP transition — only while opening/closing */
+.Grid_Box.Animating {
+    transition: top 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                left 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                height 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                background-color 0.12s ease,
+                color 0.12s ease,
+                transform 0.12s ease;
+    z-index: 1600;
+}
+
+/* Header is clickable */
+.Box_Header {
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.2s ease;
+}
+.Grid_Box:hover .Box_Header {
+    transform: translateY(-5px);
+    transition: transform 0.12s ease-out;
+}
+.Grid_Box.open:hover .Box_Header {
+    transform: translateY(0);
+}
+
+/* Text inherits the box colour so it flips with the box */
+.Grid_Box h1 {
+    font-family: monospace;
+    font-size: 1.7rem;           /* slightly smaller to match the tighter card */
+    font-weight: bold;
+    margin: 0.2rem 0 0.8rem 0;
+    color: inherit;
+}
+.Grid_Box h2 {
+    font-family: monospace;
+    font-size: 1.2rem;
+    margin: 1.4rem 0 0.6rem 0;
+    color: inherit;
+}
+.Grid_Box p {
+    font-family: monospace;
+    font-size: 0.95rem;
+    margin: 0.9rem 0 0.5rem 0;
+    color: inherit;
+}
+
+.Divider {
+    height: 2px;
+    background-color: currentColor;
+    margin: 0.8rem 0;
+    width: 100%;
+}
+
+/* -------------------- Media slot (square) -------------------- */
+.Media_Square {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;          /* keep the square, but bigger relative to card */
+
+    margin: 0.5rem 0 0.4rem 0;
+
+    border: 2px solid currentColor;
+    border-radius: 1rem;
+
+    background-color: rgba(18, 66, 56, 0.06);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    overflow: hidden;
+
+    transition: max-width 0.45s ease;
+}
+
+/* Thumbnail + video fill the square, only one is visible at a time */
+.Media_Thumb,
+.Media_Video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border: 0;
+    transition: opacity 0.3s ease;   /* gentle cross-fade */
+}
+
+/* Collapsed state: only the thumbnail shows */
+.Media_Video {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Hover the card → video fades in over the thumbnail */
+.Grid_Box:hover .Media_Video {
+    opacity: 1;
+}
+.Grid_Box:hover .Media_Thumb {
+    opacity: 0;
+}
+
+/* Expanded state: video is always visible (and stays visible on hover) */
+.Grid_Box.open .Media_Video {
+    opacity: 1;
+    pointer-events: auto;
+}
+.Grid_Box.open .Media_Thumb {
+    opacity: 0;
+}
+
+.Media_Label {
+    font-family: monospace;
+    font-size: 0.85rem;
+    opacity: 0.55;
+    padding: 0 1rem;
+    line-height: 1.4;
+    position: relative;
+    z-index: 1;
+}
+
+/* In the expanded view keep the square sane */
+.Grid_Box.open .Media_Square {
+    max-width: 340px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.Box_Teaser {
+    font-family: monospace;
+    font-size: 0.9rem;
+    margin: 0.9rem 0 0 0;
+    opacity: 0.85;
+    padding-bottom: 0.4rem;
+}
+
+/* -------------------- Details (revealed when open) -------------------- */
+.Box_Details {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 0.45s ease, opacity 0.35s ease;
+}
+.Grid_Box.open .Box_Details {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+.Box_Details_Inner {
+    overflow: hidden;
+    min-height: 0;
+}
+
+/* -------------------- "Click to expand" pill -------------------- */
+.Expand_Hint {
+    position: absolute;
+    bottom: 0.9rem;              /* was 1.9rem — sits closer to the box edge, clear of text */
+    right: 1.4rem;
+    text-align: center;
+
+    padding: 0.55rem 0.85rem;
+
+    background: linear-gradient(135deg,
+                rgb(30, 60, 170),
+                rgb(25, 67, 158));
+    color: white;
+
+    font-family: monospace;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    font-weight: bold;
+
+    border-radius: 999px;
+
+    pointer-events: none;
+    opacity: 1;
+    transition: opacity 0.25s ease;
+}
+.Grid_Box.open .Expand_Hint {
+    opacity: 0;
+}
+
+/* -------------------- Close (X) button -------------------- */
+.Close_Button {
+    position: absolute;
+    top: 1.1rem;
+    right: 1.2rem;
+
+    width: 2.4rem;
+    height: 2.4rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 2px solid var(--box-border);
+    border-radius: 50%;
+
+    background-color: transparent;
+    color: inherit;
+
+    font-family: monospace;
+    font-size: 1.5rem;
+    line-height: 1;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition: opacity 0.25s ease, background-color 0.2s ease, color 0.2s ease;
+}
+.Grid_Box.open .Close_Button {
+    opacity: 1;
+    pointer-events: auto;
+}
+.Close_Button:hover {
+    background-color: rgb(243, 0, 0);
+    border-color: rgb(243, 0, 0);
+    color: white;
+}
+
+/* -------------------- Dark background behind an open box -------------------- */
+.Box_Overlay {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(22, 26, 21, 0.6);
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition: opacity 0.3s ease;
+
+    z-index: 1500;
+}
+.Box_Overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* -------------------- Year / tag badges -------------------- */
+.Letnica_Modra {
+    background-color: rgb(29, 66, 148);
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    width: fit-content;
+    color: white;
+    font-size: 0.8rem;
+    font-family: monospace;
+}
+.Letnica_Rumena {
+    background-color: rgb(248, 24, 24);
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    width: fit-content;
+    color: white;
+    font-size: 0.8rem;
+    font-family: monospace;
+}
+.Letnica_Zelena {
+    background-color: rgb(34, 238, 7);
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    width: fit-content;
+    color: black;
+    font-size: 0.8rem;
+    font-family: monospace;
+}
+
+/* -------------------- Grid title -------------------- */
+.Grid_Title_Wrap {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;      /* left-aligned */
+
+    margin-top: 4vh;
+    margin-bottom: 1vh;
+
+    padding-left: 6vw;             /* slight left margin */
+    padding-right: 6vw;
+    box-sizing: border-box;
+}
+
+.Grid_Title {
+    font-family: monospace;
+    font-size: 4rem;
+    line-height: 1;
+    margin: 1rem 0 0.6rem 0;
+    letter-spacing: -0.02em;
+
+    color: rgb(18, 66, 56);
+    text-align: left;
+}
+
+.Grid_Subtext {
+    font-family: monospace;
+    font-size: 1rem;
+    margin: 0;
+
+    color: rgb(18, 66, 56);
+    opacity: 0.7;
+    letter-spacing: 0.02em;
+}
+
+    </style>
+</head>
+
+<body>
+
+<div class="Header_Box">
+
+    <a class="Temp_Logo" href="Home.html">
+        <img src="Logo_CV_Final.svg" alt="Logo">
+    </a>
+
+    <div class="Hamburger" id="hamburger">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+
+    <div class="Header_Title">Amar Zulić</div>
+
+    <div class="Menu" id="menu">
+        <a href="Home.html">Home</a>
+        <a href="About.html">About Me</a>
+        <a href="Projects.html">Projects</a>
+        <a href="Services.html">Services</a>
+        <a href="Experience.html">Work Experience</a>
+        <a href="References.html">References</a>
+        <a href="Other_Skills.html">Other Skills</a>
+        <a href="contact.html">Contacts</a>
+    </div>
+    <div class="Menu_Overlay" id="menuOverlay"></div>
+</div>
+
+<section class="Fishnet_Separator_Top">
+    <a class="Fishnet_Button_Top">Services</a>
+</section>
+
+<!-- Section title above the grid -->
+<div class="Grid_Title_Wrap">
+    <h1 class="Grid_Title">What I can do for you.</h1>
+    <p class="Grid_Subtext">Grouped with visuals. Click a box to see more.</p>
+</div>
+
+<section class="Grid_Section">
+    <div class="Grid_Container">
+
+        <!-- ================= COLUMN 1 ================= -->
+        <div class="Grid_Column">
+
+            <!-- 1 -->
+            <div class="Grid_Box">
+                <button class="Close_Button" aria-label="Close">&times;</button>
+                <span class="Expand_Hint">Click to expand</span>
+
+                <div class="Box_Header">
+                    <h1>Vector Design</h1>
+                    <div class="Divider"></div>
+                </div>
+
+                <div class="Media_Square">
+                    <img  class="Media_Thumb" src="motion-thumb.jpg" alt="Motion design preview">
+                    <video class="Media_Video"
+                           src="motion.mp4"
+                           muted loop playsinline preload="none"></video>
+                </div>
+
+                <p class="Box_Teaser">Short teaser line — what this service does. (placeholder)</p>
+
+                <div class="Box_Details">
+                    <div class="Box_Details_Inner">
+                        <h2>What I can do for you</h2>
+                        <p>Placeholder — longer description of the motion design service goes here.</p>
+                        <p>Placeholder — tools, deliverables, turnaround time, whatever you like.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2 -->
+            <div class="Grid_Box">
+                <button class="Close_Button" aria-label="Close">&times;</button>
+                <span class="Expand_Hint">Click to expand</span>
+
+                <div class="Box_Header">
+                    <h1>Branding (Logo, Identity)</h1>
+                    <div class="Divider"></div>
+                </div>
+
+                <div class="Media_Square">
+                    <img  class="Media_Thumb" src="thumbs-thumb.jpg" alt="YouTube thumbnails preview">
+                    <video class="Media_Video"
+                           src="thumbs.mp4"
+                           muted loop playsinline preload="none"></video>
+                </div>
+
+                <p class="Box_Teaser">Short teaser line — what this service does. (placeholder)</p>
+
+                <div class="Box_Details">
+                    <div class="Box_Details_Inner">
+                        <h2>What I can do for you</h2>
+                        <p>Placeholder — longer description of the thumbnail service goes here.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 -->
+            <div class="Grid_Box">
+                <button class="Close_Button" aria-label="Close">&times;</button>
+                <span class="Expand_Hint">Click to expand</span>
+
+                <div class="Box_Header">
+                    <h1>3D Design</h1>
+                    <div class="Divider"></div>
+                </div>
+
+                <div class="Media_Square">
+                    <img  class="Media_Thumb" src="vector-thumb.jpg" alt="Vector drawing preview">
+                    <video class="Media_Video"
+                           src="vector.mp4"
+                           muted loop playsinline preload="none"></video>
+                </div>
+
+                <p class="Box_Teaser">Short teaser line — what this service does. (placeholder)</p>
+
+                <div class="Box_Details">
+                    <div class="Box_Details_Inner">
+                        <h2>What I can do for you</h2>
+                        <p>Placeholder — longer description of the vector drawing service goes here.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 -->
+            <div class="Grid_Box">
+                <button class="Close_Button" aria-label="Close">&times;</button>
+                <span class="Expand_Hint">Click to expand</span>
+
+                <div class="Box_Header">
+                    <h1>App Design</h1>
+                    <div class="Divider"></div>
+                </div>
+
+                <div class="Media_Square">
+                    <img  class="Media_Thumb" src="vector-thumb.jpg" alt="Vector drawing preview">
+                    <video class="Media_Video"
+                           src="vector.mp4"
+                           muted loop playsinline preload="none"></video>
+                </div>
+
+                <p class="Box_Teaser">Short teaser line — what this service does. (placeholder)</p>
+
+                <div class="Box_Details">
+                    <div class="Box_Details_Inner">
+                        <h2>What I can do for you</h2>
+                        <p>Placeholder — longer description of the vector drawing service goes here.</p>
+                    </div>
+                </div>
+            </div>
+
+            
+
+        </div>
+
+        <!-- ================= COLUMN 2 ================= -->
+        <div class="Grid_Column">
+
+            <!-- 4 -->
+            <div class="Grid_Box">
+                <button class="Close_Button" aria-label="Close">&times;</button>
+                <span class="Expand_Hint">Click to expand</span>
+
+                <div class="Box_Header">
+                    <h1>Photoshop</h1>
+                    <div class="Divider"></div>
+                </div>
+
+                <div class="Media_Square">
+                    <img  class="Media_Thumb" src="illustration-thumb.jpg" alt="Digital illustration preview">
+                    <video class="Media_Video"
+                           src="illustration.mp4"
+                           muted loop playsinline preload="none"></video>
+                </div>
+
+                <p class="Box_Teaser">Short teaser line — what this service does. (placeholder)</p>
+
+                <div class="Box_Details">
+                    <div class="Box_Details_Inner">
+                        <h2>What I can do for you</h2>
+                        <p>Placeholder — longer description of the digital illustration service goes here.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5 -->
+            <div class="Grid_Box">
+                <button class="Close_Button" aria-label="Close">&times;</button>
+                <span class="Expand_Hint">Click to expand</span>
+
+                <div class="Box_Header">
+                    <h1>Printable Media</h1>
+                    <div class="Divider"></div>
+                </div>
+
+                <div class="Media_Square">
+                    <img  class="Media_Thumb" src="print-thumb.jpg" alt="Printable media preview">
+                    <video class="Media_Video"
+                           src="print.mp4"
+                           muted loop playsinline preload="none"></video>
+                </div>
+
+                <p class="Box_Teaser">Short teaser line — what this service does. (placeholder)</p>
+
+                <div class="Box_Details">
+                    <div class="Box_Details_Inner">
+                        <h2>What I can do for you</h2>
+                        <p>Placeholder — posters, flyers, booklets, billboards, merch. Describe here.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6 -->
+            <div class="Grid_Box">
+                <button class="Close_Button" aria-label="Close">&times;</button>
+                <span class="Expand_Hint">Click to expand</span>
+
+                <div class="Box_Header">
+                    <h1>Pixel Art</h1>
+                    <div class="Divider"></div>
+                </div>
+
+                <div class="Media_Square">
+                    <img  class="Media_Thumb" src="web-thumb.jpg" alt="Web design preview">
+                    <video class="Media_Video"
+                           src="web.mp4"
+                           muted loop playsinline preload="none"></video>
+                </div>
+
+                <p class="Box_Teaser">Short teaser line — what this service does. (placeholder)</p>
+
+                <div class="Box_Details">
+                    <div class="Box_Details_Inner">
+                        <h2>What I can do for you</h2>
+                        <p>Placeholder — HTML / CSS / JavaScript, Figma concepts, responsive layouts. Describe here.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ================= COLUMN 3 ================= -->
+        <div class="Grid_Column">
+
+            <!-- 7 -->
+            <div class="Grid_Box">
+                <button class="Close_Button" aria-label="Close">&times;</button>
+                <span class="Expand_Hint">Click to expand</span>
+
+                <div class="Box_Header">
+                    <h1>Motion Design</h1>
+                    <div class="Divider"></div>
+                </div>
+
+                <div class="Media_Square">
+                    <img  class="Media_Thumb" src="social-thumb.jpg" alt="Social media preview">
+                    <video class="Media_Video"
+                           src="social.mp4"
+                           muted loop playsinline preload="none"></video>
+                </div>
+
+                <p class="Box_Teaser">Short teaser line — what this service does. (placeholder)</p>
+
+                <div class="Box_Details">
+                    <div class="Box_Details_Inner">
+                        <h2>What I can do for you</h2>
+                        <p>Placeholder — posts, stories, animations, campaign visuals. Describe here.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 8 -->
+            <div class="Grid_Box">
+                <button class="Close_Button" aria-label="Close">&times;</button>
+                <span class="Expand_Hint">Click to expand</span>
+
+                <div class="Box_Header">
+                    <h1>Websites</h1>
+                    <div class="Divider"></div>
+                </div>
+
+                <div class="Media_Square">
+                    <img  class="Media_Thumb" src="branding-thumb.jpg" alt="Brand identity preview">
+                    <video class="Media_Video"
+                           src="branding.mp4"
+                           muted loop playsinline preload="none"></video>
+                </div>
+
+                <p class="Box_Teaser">Short teaser line — what this service does. (placeholder)</p>
+
+                <div class="Box_Details">
+                    <div class="Box_Details_Inner">
+                        <h2>What I can do for you</h2>
+                        <p>Placeholder — logos, colour systems, typography, brand guidelines. Describe here.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 9 -->
+            <div class="Grid_Box">
+                <button class="Close_Button" aria-label="Close">&times;</button>
+                <span class="Expand_Hint">Click to expand</span>
+
+                <div class="Box_Header">
+                    <h1>Video Editing</h1>
+                    <div class="Divider"></div>
+                </div>
+
+                <div class="Media_Square">
+                    <img  class="Media_Thumb" src="video-thumb.jpg" alt="Video editing preview">
+                    <video class="Media_Video"
+                           src="video.mp4"
+                           muted loop playsinline preload="none"></video>
+                </div>
+
+                <p class="Box_Teaser">Short teaser line — what this service does. (placeholder)</p>
+
+                <div class="Box_Details">
+                    <div class="Box_Details_Inner">
+                        <h2>What I can do for you</h2>
+                        <p>Placeholder — longer description of the video editing service goes here.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<section class="Fishnet_Separator_Bottom">
+    <a class="Fishnet_Button">Instagram</a>
+    <a class="Fishnet_Button">Email</a>
+    <a class="Fishnet_Button">LinkedIn</a>
+</section>
+
+<!-- Dark layer that sits behind an expanded box -->
+<div class="Box_Overlay" id="boxOverlay"></div>
+
+<script>
+history.scrollRestoration = "manual";
+window.scrollTo(0, 0);
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    /* -------------------- Reveal Grid_Section -------------------- */
+    const gridSection = document.querySelector(".Grid_Section");
+    if (gridSection) {
+        setTimeout(() => gridSection.classList.add("Visible"), 60);
+
+        // Once the reveal has played out, drop the transform.
+        // A lingering transform would become the containing block
+        // for our position:fixed expanded boxes.
+        setTimeout(() => { gridSection.style.transform = "none"; }, 1200);
+    }
+
+    /* -------------------- Menu toggle -------------------- */
+    const hamburger = document.getElementById("hamburger");
+    const menu = document.getElementById("menu");
+    const menuOverlay = document.getElementById("menuOverlay");
+
+    hamburger.addEventListener("click", () => {
+        menu.classList.toggle("open");
+        menuOverlay.classList.toggle("active");
+    });
+    menuOverlay.addEventListener("click", () => {
+        menu.classList.remove("open");
+        menuOverlay.classList.remove("active");
+    });
+
+    /* -------------------- Expanding service boxes -------------------- */
+    const boxOverlay = document.getElementById("boxOverlay");
+
+    const DURATION = 450;
+    let openBoxEl   = null;
+    let placeholder = null;
+    let closeTimer  = null;
+
+    function targetRect() {
+        const w = Math.min(window.innerWidth * 0.9, 1000);
+        const h = Math.min(window.innerHeight * 0.85, 780);
+        return {
+            top:    (window.innerHeight - h) / 2,
+            left:   (window.innerWidth  - w) / 2,
+            width:  w,
+            height: h
+        };
+    }
+
+    function applyTarget(box) {
+        const t = targetRect();
+        box.style.top    = t.top    + "px";
+        box.style.left   = t.left   + "px";
+        box.style.width  = t.width  + "px";
+        box.style.height = t.height + "px";
+    }
+
+    /* ---------- Video helpers ---------- */
+    function playVideoIn(box) {
+        const video = box.querySelector(".Media_Video");
+        if (!video) return;
+        const p = video.play();
+        if (p && p.catch) p.catch(() => {});
+    }
+
+    function pauseVideoIn(box, reset) {
+        const video = box.querySelector(".Media_Video");
+        if (!video) return;
+        video.pause();
+        if (reset) video.currentTime = 0;
+    }
+
+    function openBox(box) {
+        if (openBoxEl) closeBox();
+
+        clearTimeout(closeTimer);
+
+        // Make sure no ancestor transform captures our fixed positioning
+        if (gridSection) gridSection.style.transform = "none";
+
+        const rect = box.getBoundingClientRect();
+
+        // Reserve the space so the column doesn't collapse
+        placeholder = document.createElement("div");
+        placeholder.className = "Box_Placeholder";
+        placeholder.style.height = rect.height + "px";
+        box.parentNode.insertBefore(placeholder, box);
+
+        // Start from the box's current on-screen position
+        box.style.position = "fixed";
+        box.style.margin   = "0";
+        box.style.top      = rect.top    + "px";
+        box.style.left     = rect.left   + "px";
+        box.style.width    = rect.width  + "px";
+        box.style.height   = rect.height + "px";
+
+        box.classList.add("Animating");
+        box.classList.add("open");
+
+        // Force the browser to commit the starting values
+        void box.offsetWidth;
+
+        applyTarget(box);
+
+        boxOverlay.classList.add("active");
+        openBoxEl = box;
+
+        // Make sure the video is running while expanded
+        playVideoIn(box);
+    }
+
+    function closeBox() {
+        if (!openBoxEl) return;
+
+        const box = openBoxEl;
+        openBoxEl = null;
+
+        pauseVideoIn(box, true);
+
+        const rect = placeholder
+            ? placeholder.getBoundingClientRect()
+            : null;
+
+        box.classList.remove("open");
+
+        if (rect) {
+            box.style.top    = rect.top    + "px";
+            box.style.left   = rect.left   + "px";
+            box.style.width  = rect.width  + "px";
+            box.style.height = rect.height + "px";
+        }
+
+        boxOverlay.classList.remove("active");
+
+        clearTimeout(closeTimer);
+        closeTimer = setTimeout(() => {
+            box.classList.remove("Animating");
+            box.removeAttribute("style");
+
+            if (placeholder) {
+                placeholder.remove();
+                placeholder = null;
+            }
+        }, DURATION + 40);
+    }
+
+    document.querySelectorAll(".Grid_Box").forEach(box => {
+
+        /* ---- Click: expand / close ---- */
+        box.addEventListener("click", (e) => {
+
+            // Close button inside an open box
+            if (e.target.closest(".Close_Button")) {
+                e.stopPropagation();
+                closeBox();
+                return;
+            }
+
+            // Already open → ignore clicks inside it
+            if (box === openBoxEl) return;
+
+            openBox(box);
+        });
+
+        /* ---- Hover: play / pause (collapsed state only) ---- */
+        box.addEventListener("mouseenter", () => {
+            if (box === openBoxEl) return;   // open box handles its own video
+            playVideoIn(box);
+        });
+
+        box.addEventListener("mouseleave", () => {
+            if (box === openBoxEl) return;
+            pauseVideoIn(box, false);        // keep the position for a smoother re-hover
+        });
+    });
+
+    // Clicking the dark background closes the box
+    boxOverlay.addEventListener("click", closeBox);
+
+    // Escape closes the box
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeBox();
+    });
+
+    // Keep the open box centred on resize
+    window.addEventListener("resize", () => {
+        if (!openBoxEl) return;
+        applyTarget(openBoxEl);
+    });
+
+});
+</script>
+
+</body>
+</html>
