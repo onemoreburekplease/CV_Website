@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Amar Zulić</title>
 
     <style>
@@ -809,6 +810,256 @@ background-position: 0 0;
     background-color: #9b0979;
     color: white;
 }
+
+/* ============================================================
+   MOBILE RESPONSIVE — ADDED, DESKTOP UNTOUCHED
+   Active only on screens <= 768px; ignored on desktop.
+   ============================================================ */
+
+/* ---------- TABLET / PHONE (<= 768px) ---------- */
+@media (max-width: 768px) {
+
+    /* --- Header --- */
+    .Header_Box {
+        height: 9vh;
+        padding: 0 4vw;
+    }
+
+    .Temp_Logo {
+        left: 4vw;
+        height: 55%;
+    }
+
+    .Hamburger {
+        right: 4vw;
+        width: 2.2rem;
+        height: 1.4rem;
+    }
+
+    .Header_Title {
+        font-size: 15px;
+        letter-spacing: 1px;
+    }
+
+    /* --- Side menu: full-ish width on phone --- */
+    .Menu {
+        width: 75vw;
+        min-width: 0;
+        padding: 1.5rem;
+        gap: 0.6rem;
+    }
+
+    .Menu a {
+        padding: 0.7rem 1rem;
+        font-size: 0.9rem;
+    }
+
+    /* --- INTRO: stack — pic on top, text below; fill viewport so the
+       bouncing arrow sits at the bottom --- */
+    .Intro_Section {
+        flex-direction: column;        /* pic above, text below */
+        align-items: center;
+        justify-content: center;
+
+        gap: 3vh;
+        padding: 6vh 6vw 12vh 6vw;     /* top: breathing room from header;
+                                          bottom: room for the arrow */
+
+        min-height: calc(100vh - 9vh); /* fill the screen */
+        margin-top: 9vh;               /* header height */
+        box-sizing: border-box;
+
+        text-align: center;
+    }
+
+    .Profile_Pic {
+        width: 34vw;                   /* a bit bigger circle */
+        max-width: 170px;
+    }
+
+    .Intro_Text {
+        flex: none;                    /* don't stretch vertically */
+        width: 100%;
+        padding: 14px 16px;
+        border-radius: 22px;
+        box-sizing: border-box;
+    }
+
+    /* neutralize the desktop MoveRight shift on mobile */
+    .Intro_Text.MoveRight {
+        transform: translateX(0);
+    }
+
+    .Intro_Text.Visible.MoveRight {
+        transform: translateY(0);
+    }
+
+    .Intro_Text h1 {
+        font-size: 26px;
+        margin-bottom: 6px;
+    }
+
+    .Intro_Text p {
+        font-size: 12px;
+        line-height: 1.4;
+    }
+
+    /* --- Scroll indicator: pinned to bottom of the intro section --- */
+    .Scroll_Indicator {
+        width: 44px;
+        height: 44px;
+        font-size: 22px;
+        bottom: 3vh;
+    }
+
+    /* --- Projects carousel --- */
+    .Projects_Section {
+        padding: 6% 0 4% 0;
+    }
+
+    .Recent_Projects {
+        font-size: 1.05rem;            /* was 1.25rem — a tad smaller */
+        padding: 7px 16px;
+        margin-bottom: 16px;
+    }
+
+    .Projects_Container {
+        gap: 3vw;
+        padding: 1% 3% 3% 3%;
+    }
+
+    .Project_Box {
+        flex: 0 0 78vw;
+        width: 78vw;
+        height: calc(78vw / 1.618);
+        border-radius: 22px;
+    }
+
+    /* Carousel arrows stay OVER the thumbnails (same as desktop) */
+    .Carousel_Button {
+        width: 44px;
+        height: 44px;
+        font-size: 26px;
+        top: 49.5%;
+        transform: translateY(-50%);
+    }
+
+    .Carousel_Button:hover {
+        transform: translateY(-50%) scale(1.04);
+    }
+
+    .Carousel_Button.Left {
+        left: 1vw;
+    }
+
+    .Carousel_Button.Right {
+        right: 1vw;
+    }
+
+    #Carousel_Dots {
+        margin-top: 8px;
+    }
+
+    /* --- Projects button --- */
+    .Projects_Button {
+        margin-top: 24px;
+        padding: 14px 28px;
+        font-size: 15px;
+    }
+
+    /* --- Software strip --- */
+    .Software_Used_Section {
+        padding: 2vh 4vw;
+    }
+
+    /* --- Complex grid: 2 columns, auto rows --- */
+    .Complex_Grid_Section {
+        padding: 8% 6%;
+    }
+
+    .Complex_Grid_Section.Fade_Element {
+        padding: 8% 6%;
+    }
+
+    .Complex_Grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto auto auto;
+        gap: 14px;
+    }
+
+    .A, .B, .C, .D, .E {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .Box {
+        min-height: 110px;
+        font-size: 15px;
+        border-radius: 24px;
+        padding: 10px;
+        text-align: center;
+    }
+
+    /* --- Bottom fishnet CTA row: stack buttons --- */
+    .Fishnet_Separator_Bottom {
+        height: auto;
+        min-height: 35vh;
+        flex-direction: column;
+        gap: 1rem;
+        padding: 3vh 6vw;
+        box-sizing: border-box;
+    }
+
+    .Fishnet_Button {
+        padding: 14px 28px;
+        font-size: 15px;
+    }
+
+    /* --- Tooltip: hide on touch --- */
+    #Project_Tooltip {
+        display: none;
+    }
+}
+
+/* ---------- SMALL PHONE (<= 420px) ---------- */
+@media (max-width: 420px) {
+
+    .Intro_Text h1 {
+        font-size: 22px;
+    }
+
+    .Intro_Text {
+        padding: 12px 14px;
+        border-radius: 18px;
+    }
+
+    .Profile_Pic {
+        width: 32vw;
+        max-width: 150px;
+    }
+
+    .Project_Box {
+        flex: 0 0 84vw;
+        width: 84vw;
+        height: calc(84vw / 1.618);
+        border-radius: 18px;
+    }
+
+    .Recent_Projects {
+        font-size: 0.95rem;
+        padding: 6px 14px;
+    }
+
+    .Box {
+        min-height: 95px;
+        font-size: 14px;
+    }
+
+    .Menu {
+        width: 82vw;
+    }
+}
+
     </style>
 
 </head>
@@ -1238,3 +1489,4 @@ document.querySelectorAll("a[href]").forEach(link => {
 
 
 </body>
+</html>
