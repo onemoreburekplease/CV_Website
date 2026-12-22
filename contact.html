@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contacts</title>
+
+    <style>
+        html {
+            scroll-snap-type: y proximity;
+            scroll-behavior: smooth;
+            scroll-padding-top: 11vh;
+        }
+
+        body {
+            margin: 0;
+            background-color: rgb(255, 250, 225);
+            position: relative;
+        }
+
+        /* -------------------- Hamburger -------------------- */
+        .Hamburger {
+            width: 2.5rem;
+            height: 1.6rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            position: absolute;
+            right: 2vw;
+        }
+        .Hamburger:hover {
+            transform: scale(1.1);
+        }
+        .Hamburger div {
+            height: 0.25rem;
+            width: 100%;
+            background-color: orange;
+            border-radius: 2rem;
+        }
+
+        /* -------------------- Slide-out menu -------------------- */
+        .Menu {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 15vw;
+            min-width: 220px;
+            height: 100vh;
+            background-color: rgb(18, 66, 56);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 1rem;
+            padding: 2rem;
+            transform: translateX(100%);
+            transition: transform 0.4s ease;
+            z-index: 2000;
+        }
+        .Menu.open {
+            transform: translateX(0);
+        }
+
+        .Menu_Overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(22, 26, 21, 0.6);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            z-index: 1500;
+        }
+        .Menu_Overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .Menu a {
+            padding: 0.8rem 1.5rem;
+            text-decoration: none;
+            color: orange;
+            font-family: monospace;
+            font-size: 0.95rem;
+            transition: all 0.25s ease;
+        }
+        .Menu a:nth-child(1):hover { background-color: rgb(243, 0, 0); color: white; }
+        .Menu a:nth-child(2):hover { background-color: rgb(255, 85, 0); color: black; }
+        .Menu a:nth-child(3):hover { background-color: orange; color: rgb(38, 27, 7); }
+        .Menu a:nth-child(4):hover { background-color: #00c853; color: white; }
+        .Menu a:nth-child(5):hover { background-color: #2979ff; color: white; }
+        .Menu a:nth-child(6):hover { background-color: #aa00ff; color: white; }
+        .Menu a:nth-child(7):hover { background-color: #9b0979; color: white; }
+        .Menu a:nth-child(8):hover { background-color: #00bcd4; color: rgb(18, 66, 56); }
+
+        .Menu a:not(:last-child) {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 0.9rem;
+        }
+        .Menu a + a {
+            padding-top: 0.9rem;
+        }
+
+        @keyframes microShake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-2px); }
+            50% { transform: translateX(2px); }
+            75% { transform: translateX(-1px); }
+            100% { transform: translateX(0); }
+        }
+        .Menu a:hover {
+            animation: microShake 0.35s ease;
+        }
+
+        /* -------------------- Header bar -------------------- */
+        .Header_Box {
+            width: 100%;
+            height: 11vh;
+            background-color: rgb(18, 66, 56);
+            position: fixed;
+            top: 0;
+            left: 0;
+            display: flex;
+            align-items: center;
+            box-sizing: border-box;
+            z-index: 1000;
+        }
+        .Header_Box a {
+            display: inline-block;
+            padding: 0.6rem 1.4rem;
+            color: orange;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-family: monospace;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.25s ease;
+        }
+
+        .Header_Title {
+            font-family: monospace;
+            color: orange;
+            font-size: 1.4rem;
+            font-weight: bold;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            margin: 0 auto;
+            white-space: nowrap;
+        }
+
+        .Temp_Logo {
+            height: 62%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .Temp_Logo img {
+            height: 100%;
+            width: auto;
+            object-fit: contain;
+        }
+        .Temp_Logo img:hover {
+            transform: scale(1.07);
+            transition: transform 0.2s ease-out;
+            box-shadow: 0 4px 4px rgba(0,0,0,0.3);
+            cursor: pointer;
+        }
+
+        /* -------------------- Fishnet separators -------------------- */
+        .Fishnet_Separator_Top {
+            height: 25.9vh;
+            background-image:
+                linear-gradient(rgb(18, 66, 56) 2px, transparent 2px),
+                linear-gradient(90deg, rgb(18, 66, 56) 2px, transparent 2px);
+            background-size: 40px 40px;
+            background-position: 0 0;
+            opacity: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+        }
+        .Fishnet_Separator_Bottom {
+            height: 35vh;
+            background-image:
+                linear-gradient(rgb(18, 66, 56) 2px, transparent 2px),
+                linear-gradient(90deg, rgb(18, 66, 56) 2px, transparent 2px);
+            background-size: 40px 40px;
+            background-position: 0 0;
+            opacity: 0.8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .Fishnet_Button_Top {
+            padding: 1rem 3rem;
+            background-color: rgb(151, 27, 118);
+            color: rgb(255, 255, 255);
+            margin: 4.5rem 0 0 0;
+            font-family: monospace;
+            text-decoration: none;
+            font-size: 1rem;
+            border-radius: 5rem;
+            box-shadow: 0 6px 0px rgb(13, 57, 44);
+            transition: all 0.25s ease;
+            border: rgb(13, 57, 44) 2px solid;
+        }
+
+        .Fishnet_Button {
+            padding: 16px 34px;
+            background-color: orange;
+            color: rgb(38, 27, 7);
+            font-family: monospace;
+            text-decoration: none;
+            font-size: 18px;
+            border-radius: 40px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+            transition: all 0.25s ease;
+            border: rgb(13, 57, 44) 2px solid;
+        }
+        .Fishnet_Button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.35);
+            backdrop-filter: blur(4px);
+            cursor: pointer;
+        }
+
+        /* -------------------- Contacts page content -------------------- */
+        .Contacts_Section {
+            margin-top: 4vh;
+            margin-bottom: 4vh;
+            padding: 2vh 6vw;
+
+            /* fade-in + slide-up on load */
+            opacity: 0;
+            transform: translateY(60px);
+            transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .Contacts_Section.Visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .Contacts_Intro {
+            max-width: 820px;
+            margin: 0 auto 4vh auto;
+            text-align: center;
+        }
+
+        .Contacts_Title {
+            font-family: monospace;
+            font-size: 3.2rem;
+            line-height: 1.1;
+            margin: 0 0 1rem 0;
+            letter-spacing: -0.02em;
+            color: rgb(18, 66, 56);
+        }
+
+        .Contacts_Subtitle {
+            font-family: monospace;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: rgb(18, 66, 56);
+            opacity: 0.9;
+            margin: 0;
+        }
+
+        /* Divider */
+        .Contacts_Divider {
+            width: 100%;
+            max-width: 820px;
+            height: 2px;
+            background-color: rgb(18, 66, 56);
+            opacity: 0.25;
+            margin: 3vh auto;
+        }
+
+        /* Contact cards grid */
+        .Contacts_Grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2.5rem;
+            max-width: 900px;
+            margin: 0 auto 5vh auto;
+        }
+
+        .Contact_Card {
+            background-color: rgb(255, 250, 225);
+            border: 2px solid rgb(13, 57, 44);
+            border-radius: 1.3rem;
+            padding: 2rem 2rem 2.2rem 2rem;
+            box-sizing: border-box;
+
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+
+            transition: background-color 0.25s ease,
+                        color 0.25s ease,
+                        transform 0.25s ease,
+                        box-shadow 0.25s ease;
+
+            cursor: default;
+        }
+
+        .Contact_Card:hover {
+            background-color: rgb(18, 66, 56);
+            color: rgb(255, 250, 225);
+            transform: translateY(-6px);
+            box-shadow: 0 18px 35px rgba(13, 57, 44, 0.3);
+        }
+
+        .Contact_Card_Label {
+            font-family: monospace;
+            font-size: 0.85rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            opacity: 0.7;
+            margin-bottom: 0.6rem;
+            color: inherit;
+        }
+
+        .Contact_Card_Name {
+            font-family: monospace;
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin: 0 0 0.4rem 0;
+            color: inherit;
+            word-break: break-word;
+        }
+
+        .Contact_Card_Desc {
+            font-family: monospace;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin: 0 0 1.4rem 0;
+            opacity: 0.9;
+            color: inherit;
+        }
+
+        .Contact_Card_Button {
+            display: inline-block;
+            padding: 0.75rem 1.8rem;
+            font-family: monospace;
+            font-size: 0.95rem;
+            text-decoration: none;
+            border-radius: 999px;
+            border: 2px solid currentColor;
+            color: inherit;
+            background-color: transparent;
+            transition: all 0.25s ease;
+            margin-top: auto;
+        }
+
+        .Contact_Card:hover .Contact_Card_Button {
+            background-color: orange;
+            color: rgb(38, 27, 7);
+            border-color: orange;
+        }
+
+        .Contact_Card_Button:hover {
+            transform: scale(1.04);
+        }
+
+        /* Extra invitation block */
+        .Contacts_Extra {
+            max-width: 820px;
+            margin: 0 auto 5vh auto;
+            padding: 2.4rem 2.5rem;
+            border: 2px dashed rgb(18, 66, 56);
+            border-radius: 1.3rem;
+            text-align: center;
+            background-color: rgba(18, 66, 56, 0.04);
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .Contacts_Extra:hover {
+            background-color: rgba(18, 66, 56, 0.08);
+            border-color: orange;
+        }
+
+        .Contacts_Extra_Title {
+            font-family: monospace;
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin: 0 0 0.8rem 0;
+            color: rgb(18, 66, 56);
+        }
+
+        .Contacts_Extra_Text {
+            font-family: monospace;
+            font-size: 1rem;
+            line-height: 1.7;
+            margin: 0;
+            color: rgb(18, 66, 56);
+        }
+
+        /* Responsive */
+        @media (max-width: 700px) {
+            .Contacts_Grid {
+                grid-template-columns: 1fr;
+                gap: 1.8rem;
+            }
+            .Contacts_Title {
+                font-size: 2.4rem;
+            }
+            .Contacts_Extra {
+                padding: 1.8rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="Header_Box">
+
+    <a class="Temp_Logo" href="Home.html">
+        <img src="Logo_CV_Final.svg" alt="Logo">
+    </a>
+
+    <div class="Hamburger" id="hamburger">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+
+    <div class="Header_Title">Amar Zulić</div>
+
+    <div class="Menu" id="menu">
+        <a href="Home.html">Home</a>
+        <a href="About.html">About Me</a>
+        <a href="Projects.html">Projects</a>
+        <a href="Services.html">Services</a>
+        <a href="Experience.html">Work Experience</a>
+        <a href="References.html">References</a>
+        <a href="Other_Skills.html">Other Skills</a>
+        <a href="contact.html">Contacts</a>
+    </div>
+    <div class="Menu_Overlay" id="menuOverlay"></div>
+</div>
+
+<section class="Fishnet_Separator_Top">
+    <a class="Fishnet_Button_Top">Contacts</a>
+</section>
+
+<section class="Contacts_Section" id="contactsSection">
+
+    <!-- Intro invitation -->
+    <div class="Contacts_Intro">
+        <h1 class="Contacts_Title">Let's talk.</h1>
+        <p class="Contacts_Subtitle">
+            Whether you need a design service, want to collaborate on a project,
+            or just feel like saying hello and asking a question — my inbox is open.
+            No formalities required. Reach out however you prefer.
+        </p>
+    </div>
+
+    <div class="Contacts_Divider"></div>
+
+    <!-- Contact cards -->
+    <div class="Contacts_Grid">
+
+        <!-- Instagram card -->
+        <div class="Contact_Card">
+            <span class="Contact_Card_Label">INSTAGRAM</span>
+            <h2 class="Contact_Card_Name">@onemoreburekplease</h2>
+            <p class="Contact_Card_Desc">
+                See recent work and newest projects .
+                DM me for collaborations or services.
+            </p>
+            <a class="Contact_Card_Button"
+               href="https://www.instagram.com/onemoreburekplease"
+               target="_blank"
+               rel="noopener noreferrer">
+                Open Instagram →
+            </a>
+        </div>
+
+        <!-- Gmail card -->
+        <div class="Contact_Card">
+            <span class="Contact_Card_Label">Email</span>
+            <h2 class="Contact_Card_Name">amar.zuliic9@gmail.com</h2>
+            <p class="Contact_Card_Desc">
+                For project inquiries, service requests, collaborations,
+                or anything that needs a bit more detail than a DM.
+            </p>
+            <a class="Contact_Card_Button"
+               href="mailto:amar.zuliic9@gmail.com?subject=Hello%20from%20your%20website&body=Hi%20Amar%2C%0A%0AI%20found%20your%20website%20and%20wanted%20to%20reach%20out.%0A%0A">
+                Send an Email →
+            </a>
+        </div>
+
+    </div>
+
+    <!-- Extra invitation block -->
+    <div class="Contacts_Extra">
+        <h3 class="Contacts_Extra_Title">No pressure, no scripts.</h3>
+        <p class="Contacts_Extra_Text">
+            You don't need a finished brief or a clear idea. If you're curious about
+            what I do, want to bounce an idea around, or just want to say hi — that's
+            a perfectly good reason to reach out. I reply to everything.
+        </p>
+    </div>
+
+</section>
+
+<section class="Fishnet_Separator_Bottom">
+    <a class="Fishnet_Button" href="contact.html">Contacts</a>
+    <a class="Fishnet_Button" href="https://www.instagram.com/onemoreburekplease/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <a class="Fishnet_Button"
+   href="https://mail.google.com/mail/?view=cm&fs=1&to=amar.zuliic9@gmail.com&su=Hello%20from%20your%20website"
+   target="_blank"
+   rel="noopener noreferrer">
+   Email
+</a>
+</section>
+
+<script>
+    history.scrollRestoration = "manual";
+    window.scrollTo(0, 0);
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        /* -------------------- Reveal Contacts_Section -------------------- */
+        const contactsSection = document.getElementById("contactsSection");
+        if (contactsSection) {
+            setTimeout(() => {
+                contactsSection.classList.add("Visible");
+            }, 80);
+        }
+
+        /* -------------------- Menu toggle -------------------- */
+        const hamburger = document.getElementById("hamburger");
+        const menu = document.getElementById("menu");
+        const menuOverlay = document.getElementById("menuOverlay");
+
+        hamburger.addEventListener("click", () => {
+            menu.classList.toggle("open");
+            menuOverlay.classList.toggle("active");
+        });
+
+        menuOverlay.addEventListener("click", () => {
+            menu.classList.remove("open");
+            menuOverlay.classList.remove("active");
+        });
+
+    });
+</script>
+
+</body>
+</html>
