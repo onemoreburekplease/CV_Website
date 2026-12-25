@@ -1024,18 +1024,31 @@ background-position: 0 0;
 /* ---------- SMALL PHONE (<= 420px) ---------- */
 @media (max-width: 420px) {
 
-    .Intro_Text h1 {
-        font-size: 22px;
+        .Intro_Text h1 {
+        font-size: 4.1rem;
+        word-break: break-word;        /* safety */
+        line-height: 1;
+        color: rgb(6, 40, 25);  
+        margin-bottom: 2vh;           /* tighter since it's now 2 lines */
     }
 
     .Intro_Text {
-        padding: 12px 14px;
+        padding: 15px 6px;
         border-radius: 18px;
+        font-size: 2rem;
+    }
+
+    .Intro_Text p {
+        font-size: 1rem;        /* was 12px (inherited from 768px) */
+        line-height: 1.2;
+        margin-bottom: 0.2rem;      /* optional — adjust spacing between lines */
     }
 
     .Profile_Pic {
-        width: 32vw;
-        max-width: 150px;
+        width: 42vw;
+        max-width: 190px;
+        margin-bottom: 2vh;
+        margin-top: 2vh;
     }
 
     .Project_Box {
@@ -1058,7 +1071,33 @@ background-position: 0 0;
     .Menu {
         width: 82vw;
     }
-}
+
+ /* ========================================================
+       BOTTOM BOX LINKS (.Box) — ≤420px only
+       ======================================================== */
+
+    /* Section padding (wider content area) */
+    .Complex_Grid_Section,
+    .Complex_Grid_Section.Fade_Element {
+        padding: 8% 4vw;
+    }
+
+    /* Grid layout */
+    .Complex_Grid {
+        grid-template-columns: 1fr 1fr;    /* 2 columns (change to 1fr for stacking) */
+        gap: 14px;
+    }
+
+    /* The boxes themselves */
+    .Box {
+        min-height: 120px;                 /* was 95px */
+        font-size: 1rem;                   /* was 14px */
+        border-radius: 20px;               /* was 24px */
+        padding: 6px;
+        text-align: center;
+    }
+
+    }
 
     </style>
 
