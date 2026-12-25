@@ -257,7 +257,7 @@ h1, h2, h3 { margin: 0 0 0.8rem 0; }
    TOP FISHNET (copied from References)
 ===================== */
 .Fishnet_Separator_Top {
-    height: 25.9vh;
+    height: 202px;
 
     background-image:
         linear-gradient(rgb(18, 66, 56) 2px, transparent 2px),
@@ -308,9 +308,9 @@ h1, h2, h3 { margin: 0 0 0.8rem 0; }
 }
 
 .Hero_Text .hello {
-    font-size: 5rem;
+    font-size: 6rem;
     line-height: 1;
-    margin: 0 0 1.1rem 0;
+    margin: 0.6rem 0 0.8rem 0;
     color: var(--green);
     letter-spacing: -0.02em;
     padding: 0 0 1rem 0;
@@ -330,7 +330,7 @@ h1, h2, h3 { margin: 0 0 0.8rem 0; }
     background: rgba(3, 61, 29, 0.2);
     padding: 0.35rem 0.9rem;
     border-radius: 999px;
-    margin-bottom: 1.4rem;
+    margin-bottom: 1.2rem;
 }
 
 .Hero_Image {
@@ -344,7 +344,7 @@ h1, h2, h3 { margin: 0 0 0.8rem 0; }
     outline: 2px solid var(--green);
     outline-offset: 1rem;
 
-    animation: float 6s ease-in-out infinite;
+    animation: float 2s ease-in-out infinite;
 }
 
 .Hero_Image img {
@@ -410,15 +410,23 @@ h1, h2, h3 { margin: 0 0 0.8rem 0; }
 .Tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.6rem;
+    gap: 0.5rem;
     margin: 1.4rem 0 2rem 0;
 }
 .Tag {
     font-size: 1rem;
-    padding: 0.35rem 0.85rem;
+    padding: 0.4rem 1rem;
     border-radius: 999px;
-    border: 2px solid rgba(255, 165, 0, 0.5);
+    border: 2px solid rgb(6, 46, 33);
     color: var(--orange);
+}
+
+.Tag {
+    transition: transform 0.2s ease;
+}
+
+.Tag:hover {
+    transform: translateY(-4px);
 }
 
 /* Orange separator */
@@ -555,6 +563,16 @@ h1, h2, h3 { margin: 0 0 0.8rem 0; }
 }
 
 /* ============================================================
+   TAG COLORS — all tags share the same gradient.
+   Paint-only (background + color). No size/spacing/position change.
+   ============================================================ */
+
+.Tag {
+    background: linear-gradient(60deg, #0470b9 0%, #0592c5 100%);
+    color: #ffffff;
+}
+
+/* ============================================================
    MOBILE RESPONSIVE — ADDED, DESKTOP UNTOUCHED
    Active only on screens <= 768px / <= 420px.
    ============================================================ */
@@ -613,7 +631,7 @@ h1, h2, h3 { margin: 0 0 0.8rem 0; }
     /* --- Top fishnet --- */
     /* FIX 2: extend height so it REACHES further down (was 14vh) */
     .Fishnet_Separator_Top {
-        height: 22vh;
+        height: 24.25vh;
         gap: 1rem;
         margin-top: 9vh;
     }
@@ -621,7 +639,7 @@ h1, h2, h3 { margin: 0 0 0.8rem 0; }
     .Fishnet_Button_Top {
         padding: 0.5rem 1.6rem;
         font-size: 0.9rem;
-        margin: 2rem 0 0 0;
+        margin: 1rem 0 0 0;
     }
 
     /* --- Hero --- */
@@ -649,7 +667,7 @@ h1, h2, h3 { margin: 0 0 0.8rem 0; }
 
     /* --- Sections --- */
     .Section {
-        padding: 6vh 6vw;
+        padding: 7vh 7vw;
     }
 
     .Section_Label {
@@ -684,8 +702,8 @@ h1, h2, h3 { margin: 0 0 0.8rem 0; }
 
     /* FIX 3b: dark section stretches closer to screen edges */
     .Section.Dark {
-        padding-left: 3vw;
-        padding-right: 3vw;
+        padding-left: 6vw;
+        padding-right: 6vw;
     }
 
     /* --- Tags --- */
@@ -720,22 +738,42 @@ h1, h2, h3 { margin: 0 0 0.8rem 0; }
 /* ---------- SMALL PHONE (<= 420px) ---------- */
 @media (max-width: 420px) {
 
+    /* ========================================================
+       HORIZONTAL LOCK — no left/right scrolling on small phones.
+       Prevents the slightly-too-wide content (big hello, big
+       headings, wide hero image) from creating horizontal scroll.
+       ======================================================== */
+    /* @media (max-width: 420px) */
+html { height: 100%; overflow: hidden; }
+body {
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scroll-snap-type: y proximity;
+}
+#about_dark, .About_Separator, .Fishnet_Separator_Bottom {
+    scroll-snap-align: start;
+    scroll-margin-top: 9vh;
+}
+
     body {
-        font-size: 15px;
-        line-height: 1.75;
+        font-size: 1rem;
+        line-height: 1.7;
     }
 
     .Hero {
-        padding: 10vh 6vw 5vh 6vw;
+        padding: 6vh 6vw 5vh 6vw;
         gap: 1.6rem;
     }
 
     .Hero_Text .hello {
-        font-size: 2.5rem;
+        font-size: 4.5rem;
+        margin-top: 0.8rem;
+        margin-bottom: 1.8rem;
     }
 
     .Hero_Image {
-        width: 190px;
+        width: 250px;
     }
 
     .Section h1 {
@@ -745,12 +783,12 @@ h1, h2, h3 { margin: 0 0 0.8rem 0; }
     /* FIX 3 small phone: dial the "Some History" size down so it still
        fits the narrower screen (~85% width on 320px). */
     .Section.Dark h1 {
-        font-size: 2.4rem;
+        font-size: 4rem;
     }
 
     /* FIX 4 small phone: same for "Software I use". */
     #about_dark h2 {
-        font-size: 1.8rem !important;
+        font-size: 2.6rem !important;
     }
 
     .Menu {
@@ -760,6 +798,27 @@ h1, h2, h3 { margin: 0 0 0.8rem 0; }
     .Fishnet_Button_Top {
         padding: 0.45rem 1.3rem;
         font-size: 0.85rem;
+        margin-top: -0.3rem;
+    }
+
+    .Section_Label {
+        font-size: 0.8rem; 
+        font-family: monospace;
+        font-weight: bold;
+        letter-spacing: 0.18em;    /* space between letters */
+        padding: 0.5rem 1rem;   /* inner padding: top/bottom, left/right */
+        margin-bottom: 0.9rem;     /* gap below the pill */
+
+        border-width: 0.1rem;           /* pill border thickness */
+           /* gap above the pill */
+    }
+
+
+        .Section.Dark {
+        padding-top: 8vh;          /* gap above (from pic) */
+        padding-bottom: 6vh;       /* gap below (to closing) */
+        padding-left: 6vw;         /* side margin */
+        padding-right: 6vw;
     }
 }
 
@@ -826,7 +885,7 @@ h1, h2, h3 { margin: 0 0 0.8rem 0; }
 
     <div class="Two_Col">
         <div>
-            <p>I've been drawing since childhood, and I still practice every day. It's a hobby of mine that sparked my interest in other forms of visual creativity, so I started learning how to create digitally. I started experimenting with Photoshop during my high school years, which I generally used to create custom gifts for friends and family. Later on, I started learning other software, eventually moving to animation, 3D design, and motion design. My last couple of jobs also taught me Web/App design.</p>
+            <p>My first ever hobby was drawing, and I still practice it every day. Later on, during high school, I found myself creating digitally, using Photoshop to create mostly custom gifts for friends and family. Eventually, I started learning other software, quickly moving to animation, 3D design, and motion design. My last couple of jobs also taught me Web/App design.</p>
         </div>
         <div>
             <p><b>I am very interested in everything.</b> I love 3D design as much as I like, for example, coding in Android Studio. Some fields of design I realistically know more, like motion design in After Effects or vector design in Illustrator, but I am always looking for opportunities to learn and expand.</p>
@@ -837,17 +896,17 @@ h1, h2, h3 { margin: 0 0 0.8rem 0; }
 
     <h2 style="font-size:1rem; letter-spacing:0.15em; text-transform:uppercase;">Software I use</h2>
     <div class="Tags">
-        <span class="Tag">Adobe Photoshop</span>
-        <span class="Tag">Adobe Illustrator</span>
-        <span class="Tag">Adobe After Effects</span>
-        <span class="Tag">Adobe Premiere Pro</span>
-        <span class="Tag">Adobe InDesign</span>
+        <span class="Tag">Photoshop</span>
+        <span class="Tag">Illustrator</span>
+        <span class="Tag">After Effects</span>
+        <span class="Tag">Premiere Pro</span>
+        <span class="Tag">InDesign</span>
         <span class="Tag">Blender3D</span>
         <span class="Tag">Figma</span>
         <span class="Tag">Unity</span>
-        <span class="Tag">HTML</span>
-        <span class="Tag">CSS</span>
-        <span class="Tag">JavaScript</span>
+        <span class="Tag">Android Studio</span>
+        <span class="Tag">Aseprite</span>
+        <span class="Tag">Animate</span>
     </div>
 
     <p>Projects I have gathered on this website are a mix of personal and client work. Some projects are for my student jobs, some are University projects, and the rest are generally projects made from pure joy. Feel free to click on my <a href="Projects.html" class="Inline_Link">Projects page</a> to see them all!</p>
