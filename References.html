@@ -393,6 +393,31 @@ body {
     cursor: pointer;
 }
 
+.Download_Button_Gray {
+    display: inline-block;
+    padding: 0.5rem 1.5rem;
+    background-color: rgb(200, 200, 200);
+    color: rgb(100, 100, 100);
+    text-decoration: none;
+    font-family: monospace;
+    font-size: 0.9rem;
+    font-weight: bold;
+    border-radius: 20px;
+    box-shadow: 0 4px 0px rgb(150, 150, 150);
+    transition: all 0.25s ease;
+
+    align-self: end;
+    justify-self: start;
+
+    cursor: not-allowed;
+}
+
+.Download_Button_Gray:hover {
+    box-shadow: 0 4px 0px rgb(150, 150, 150);
+    transform: none;
+    animation: none;
+}
+
 /* ============================================================
    MOBILE RESPONSIVE — ADDED, DESKTOP UNTOUCHED
    References page: 2-column grid on mobile.
@@ -493,11 +518,12 @@ body {
         margin-top: 0.4rem;
     }
 
-    .Download_Button {
-        padding: 0.4rem 1rem;
-        font-size: 0.78rem;
-        border-radius: 18px;
-    }
+    .Download_Button,
+.Download_Button_Gray {
+    padding: 0.4rem 1rem;
+    font-size: 0.78rem;
+    border-radius: 18px;
+}
 
     /* --- Bottom fishnet: stack buttons --- */
     .Fishnet_Separator_Bottom {
@@ -539,10 +565,11 @@ body {
         font-size: 0.65rem;
     }
 
-    .Download_Button {
-        padding: 0.35rem 0.85rem;
-        font-size: 0.72rem;
-    }
+    .Download_Button,
+.Download_Button_Gray {
+    padding: 0.35rem 0.85rem;
+    font-size: 0.72rem;
+}
 
     .Menu { width: 82vw; }
     .Fishnet_Button_Top {
@@ -553,6 +580,7 @@ body {
         .Fishnet_Separator_Top {
         height: 122px;          /* was 16vh (inherited) */
     }
+    
 }
 </style>
 
@@ -595,35 +623,35 @@ body {
         <div class="Grid_Box">
             <img src="PDF_Moder.svg" alt="Reference 1" class="Thumbnail">
             <p class="Reference_Title">Fora.pdf</p>
-            <a class="Download_Button">Download</a>
+            <a class="Download_Button_Gray">Download</a>
             <p class="File_Size">50 KB</p>
         </div>
 
         <div class="Grid_Box">
             <img src="PDF_Oranzen.svg" alt="Reference 1" class="Thumbnail">
             <p class="Reference_Title">Ministrstvo.pdf</p>
-            <a class="Download_Button">Download</a>
+            <a class="Download_Button_Gray">Download</a>
             <p class="File_Size">50 KB</p>
         </div>
 
          <div class="Grid_Box">
             <img src="PDF_Rdec.svg" alt="Reference 1" class="Thumbnail">
             <p class="Reference_Title">EF_App.pdf</p>
-            <a class="Download_Button">Download</a>
-            <p class="File_Size">50 KB</p>
+            <a class="Download_Button" target="_blank" href="SDIT_KRAS_APP.pdf" download="SDIT_KRAS_APP.pdf">Download</a>
+            <p class="File_Size">817 KB</p>
         </div>
 
         <div class="Grid_Box">
             <img src="PDF_Zelen.svg" alt="Reference 1" class="Thumbnail">
             <p class="Reference_Title">Kiosk_Up.pdf</p>
-            <a class="Download_Button">Download</a>
+            <a class="Download_Button_Gray">Download</a>
             <p class="File_Size">50 KB</p>
         </div>
 
         <div class="Grid_Box">
             <img src="PDF_Rumen.svg" alt="Reference 1" class="Thumbnail">
             <p class="Reference_Title">ŠCDM.pdf</p>
-            <a class="Download_Button">Download</a>
+            <a class="Download_Button_Gray">Download</a>
             <p class="File_Size">50 KB</p>
         </div>
 
