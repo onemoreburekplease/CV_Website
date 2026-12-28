@@ -641,12 +641,15 @@ body {
 
     color: rgb(18, 66, 56);
     text-align: left;
+    padding-top: 0.2rem;
 }
 
 .Grid_Subtext {
     font-family: monospace;
-    font-size: 1rem;
+    font-style: italic;
+    font-size: 1.2rem;
     margin: 1rem 0 0.6rem 0;
+    padding: 0.6rem 0 0.4rem 0;
 
     color: rgb(18, 66, 56);
     opacity: 1;
@@ -821,29 +824,39 @@ body {
 /* ---------- SMALL PHONE (<= 420px) ---------- */
 @media (max-width: 420px) {
 
-    .Snap_Row { gap: 0.4rem; }
-    .Grid_Container { gap: 0.7rem; }
-    .Grid_Section { padding: 1vh 1vw; }
+    /* @media (max-width: 420px) */
 
+    /* Flatten the row wrappers — boxes become direct grid items */
+    .Snap_Row {
+        display: contents;
+    }
+
+    /* Continuous 2-column grid for all 9 boxes */
+    .Grid_Container {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.7rem;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+    .Grid_Section { padding: 1vh 4vw; }
+
+    /* === Collapsed cards (bigger now since 2 cols) === */
     .Grid_Box {
-        padding: 0.35rem;
-        padding-top: 0.65rem;
-        padding-bottom: 0.35rem;
-        border-radius: 0.55rem;
+        padding: 0.5rem;
+        padding-top: 0.8rem;
+        padding-bottom: 0.5rem;
+        border-radius: 0.7rem;
     }
 
-        .Grid_Box h1 {
-        font-size: 1rem;
-
-    }
-
-    .Grid_Box h2 { font-size: 0.6rem; }
-
-    .Grid_Box p  { font-size: 0.5rem; }
+    .Grid_Box h1 { font-size: 1.1rem; }
+    .Grid_Box h2 { font-size: 0.7rem; }
+    .Grid_Box p  { font-size: 0.55rem; }
 
     .Media_Square { border-radius: 0.7rem; }
 
-    .Box_Teaser   { font-size: 0.6rem; }
+    .Box_Teaser { font-size: 0.65rem; }
 
     .Close_Button {
         width: 1.8rem;
@@ -853,37 +866,32 @@ body {
         right: 0.8rem;
     }
 
-    .Grid_Title { font-size: 2.8rem; }
+    .Grid_Title { font-size: 2.8rem;
+    margin-top: 0.6rem;
+ }
 
     .Menu { width: 82vw; }
 
     .Fishnet_Button_Top {
-        padding: 0.6rem 1.2rem; 
-        font-size: 1.1rem; 
+        padding: 0.6rem 1.2rem;
+        font-size: 1.1rem;
         margin-bottom: 0.5rem;
     }
 
-        .Fishnet_Separator_Top {
-        height: 124px;          /* was 16vh (inherited) */
+    .Fishnet_Separator_Top {
+        height: 124px;
     }
 
-        .Grid_Subtext {
-        font-size: 0.95rem;        /* was 0.85rem — bigger */
-        margin: 0.4rem 0;
+    .Grid_Subtext {
+        font-size: 1rem;
+        margin: 0.3rem 0 0.3rem 0;
+        width: 90%;
         line-height: 1.4;
+        padding-bottom: 0.4rem;
+        display: none;
     }
-    /* ============================================================
-   SMALL PHONE (<= 420px) — additions for the open box
-   ============================================================ */
 
-    /* ============================================================
-   SMALL PHONE (<= 420px) — open (expanded) box refinements
-   ============================================================ */
-
-    /* --- Center the expanded box properly ---
-       JS sets left/top via inline styles based on the FULL size.
-       When max-width/max-height shrinks the box, it stays at the
-       JS's left/top → appears off-center. Force re-center. */
+    /* === Expanded box — UNCHANGED from what you had === */
     .Grid_Box.open {
         max-width: 88vw !important;
         max-height: 78vh !important;
@@ -891,11 +899,9 @@ body {
         top: 50% !important;
         transform: translate(-50%, -50%) !important;
         margin: 0 !important;
+        padding: 1.2rem 1rem !important;
     }
 
-    /* --- Bigger text inside the expanded box ---
-       Collapsed cards are 0.5rem, but the expanded modal has more
-       room. Bump everything to readable sizes. */
     .Grid_Box.open h1 {
         font-size: 1.4rem !important;
         line-height: 1.2;
@@ -913,16 +919,15 @@ body {
         margin: 0.5rem 0 0.4rem 0;
     }
 
-    /* Bigger video inside the open box */
     .Grid_Box.open .Media_Square {
         max-width: 180px !important;
         margin-left: auto !important;
         margin-right: auto !important;
     }
 
-    /* Padding inside the expanded box — more room */
-    .Grid_Box.open {
-        padding: 1.2rem 1rem !important;
+    /* @media (max-width: 420px) */
+    .Grid_Box .Box_Teaser {
+        font-size: 0.7rem;
     }
 }
 
@@ -964,7 +969,7 @@ body {
 
 <!-- Section title above the grid -->
 <div class="Grid_Title_Wrap">
-    <h1 class="Grid_Title">What I can do for you.</h1>
+    <h1 class="Grid_Title">What I can do for you!</h1>
     <p class="Grid_Subtext">Grouped with visuals. Click a box to see more.</p>
 </div>
 
@@ -1084,12 +1089,15 @@ body {
                            autoplay muted loop playsinline></video>
                 </div>
 
-                <p class="Box_Teaser">Short teaser line — what this service does. (placeholder)</p>
+                <p class="Box_Teaser">Have it all on your phone.</p>
 
                 <div class="Box_Details">
                     <div class="Box_Details_Inner">
-                        <h2>What I can do for you</h2>
-                        <p>Placeholder — longer description of the vector drawing service goes here.</p>
+                        <h2>Is app design the same as web design?</h2>
+                        <p>They're two different languages made by different software.</p>
+
+                        <h2>What's an important aspect of app design?</h2>
+                        <p>Many factors contribute to successful app design, including user experience, visual appeal, and functionality. It's important to research popular design trends while also trying to stay unique.</p>
                     </div>
                 </div>
             </div>
